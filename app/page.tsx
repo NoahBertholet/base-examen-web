@@ -1,5 +1,7 @@
 import { desc } from 'drizzle-orm'
+import Link from 'next/link'
 import { connection } from 'next/server'
+import ItemDate from '@/components/ItemDate'
 import { db } from '@/db'
 import { items } from '@/db/schema'
 
@@ -17,10 +19,12 @@ export default async function HomePage() {
           {allItems.map((item) => (
             <li key={item.id}>
               <article className="rounded border border-slate-200 bg-white p-4">
-                <h2 className="text-lg font-semibold">{item.title}</h2>
-                <p className="text-sm text-slate-500">
-                  {item.createdAt.toLocaleDateString('fr-BE')}
-                </p>
+                <h2 className="text-lg font-semibold">
+                  <Link href={`/items/${item.id}`} className="hover:underline">
+                    {item.title}
+                  </Link>
+                </h2>
+                <ItemDate date={item.createdAt} />
                 <p className="mt-2 line-clamp-2">{item.description}</p>
               </article>
             </li>
